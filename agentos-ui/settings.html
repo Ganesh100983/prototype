@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgentOS — Settings</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+<div class="app-shell">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo"><div class="logo-mark">A</div><span class="sidebar-logo-text">AgentOS</span></div>
+      <div class="sidebar-toggle" id="sidebarToggle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <a href="dashboard.html" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="nav-label">Dashboard</span></a>
+      <a href="marketplace.html" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/></svg><span class="nav-label">Marketplace</span></a>
+      <a href="workflows.html" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/></svg><span class="nav-label">Workflows</span></a>
+      <div class="nav-section-label" style="margin-top:8px">Analytics</div>
+      <a href="analytics.html" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span class="nav-label">Analytics</span></a>
+      <div class="nav-section-label" style="margin-top:8px">Account</div>
+      <a href="billing.html" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/></svg><span class="nav-label">Billing</span></a>
+      <a href="settings.html" class="nav-item active"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg><span class="nav-label">Settings</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user"><div class="avatar avatar-sm">R</div><div class="sidebar-user-info"><div class="sidebar-user-name">Rahul Sharma</div><div class="sidebar-user-plan">Growth Plan</div></div></div>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <header class="topbar">
+      <div><div class="topbar-title">Settings</div><div class="topbar-breadcrumb">Account & Platform Configuration</div></div>
+      <div class="topbar-actions" style="margin-left:auto">
+        <div style="position:relative"><button class="topbar-icon-btn notif-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg><div class="notif-badge"></div></button></div>
+        <div class="user-menu"><div class="user-menu-trigger"><div class="avatar avatar-sm">R</div><svg class="user-menu-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="dropdown-menu"><div class="dropdown-item danger" onclick="window.location.href='login.html'">Sign Out</div></div></div>
+      </div>
+    </header>
+
+    <div class="page-content">
+      <div class="settings-layout">
+
+        <!-- Settings Navigation -->
+        <div>
+          <div class="settings-nav">
+            <div class="settings-nav-item active" data-panel="panel-profile">👤 Profile</div>
+            <div class="settings-nav-item" data-panel="panel-api">🔑 API Keys</div>
+            <div class="settings-nav-item" data-panel="panel-notifications">🔔 Notifications</div>
+            <div class="settings-nav-item" data-panel="panel-whatsapp">💬 WhatsApp</div>
+            <div class="settings-nav-item" data-panel="panel-integrations">🔌 Integrations</div>
+            <div class="settings-nav-item" data-panel="panel-appearance">🎨 Appearance</div>
+            <div class="settings-nav-item" data-panel="panel-security">🛡️ Security</div>
+            <div class="settings-nav-item" data-panel="panel-team">👥 Team</div>
+          </div>
+        </div>
+
+        <!-- Settings Content -->
+        <div>
+
+          <!-- PROFILE -->
+          <div class="settings-panel active" id="panel-profile">
+            <div class="settings-section">
+              <div class="settings-section-title">Profile Information</div>
+              <div style="display:flex;align-items:center;gap:20px;margin-bottom:24px">
+                <div class="avatar avatar-xl" style="background:var(--grad-primary);font-size:28px">R</div>
+                <div>
+                  <button class="btn btn-secondary btn-sm" onclick="showToast('info','Upload','Choose a profile photo.')">Change Photo</button>
+                  <div style="font-size:12px;color:var(--text-muted);margin-top:6px">JPG, PNG up to 2MB</div>
+                </div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+                <div class="form-group"><label class="form-label">First Name</label><input type="text" class="form-input" value="Rahul"></div>
+                <div class="form-group"><label class="form-label">Last Name</label><input type="text" class="form-input" value="Sharma"></div>
+                <div class="form-group"><label class="form-label">Email Address</label><input type="email" class="form-input" value="rahul@acme.io"></div>
+                <div class="form-group"><label class="form-label">Phone Number</label><input type="tel" class="form-input" value="+91 98765 43210"></div>
+                <div class="form-group"><label class="form-label">Company Name</label><input type="text" class="form-input" value="Acme Technologies Pvt. Ltd."></div>
+                <div class="form-group"><label class="form-label">Role / Designation</label><input type="text" class="form-input" value="Founder & CEO"></div>
+                <div class="form-group" style="grid-column:1/-1"><label class="form-label">Bio</label><textarea class="form-input" rows="3" style="resize:vertical">Building the future of AI-powered businesses. Founder of Acme Technologies. Love automation, SaaS, and cricket.</textarea></div>
+              </div>
+              <div style="margin-top:16px;display:flex;gap:10px">
+                <button class="btn btn-primary" onclick="showToast('success','Saved','Profile updated successfully.')">Save Changes</button>
+                <button class="btn btn-ghost">Cancel</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- API KEYS -->
+          <div class="settings-panel" id="panel-api">
+            <div class="settings-section">
+              <div class="settings-section-title">API Key Management</div>
+              <div style="margin-bottom:16px;font-size:14px;color:var(--text-secondary);line-height:1.7">
+                Use these keys to integrate AgentOS APIs into your applications. Keep them secret — never expose in frontend code.
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:12px">
+                <div>
+                  <div style="font-size:13px;font-weight:600;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between">
+                    Production API Key
+                    <span class="badge badge-green">Active</span>
+                  </div>
+                  <div class="api-key-row">
+                    <div class="api-key-val">aeos_prod_••••••••••••••••••••••••••••••••</div>
+                    <button class="btn btn-xs btn-ghost copy-key-btn">📋 Copy</button>
+                    <button class="btn btn-xs btn-ghost regen-key-btn">🔄 Regenerate</button>
+                  </div>
+                  <div style="font-size:11px;color:var(--text-muted);margin-top:6px">Created Jan 15, 2025 · Last used 2 minutes ago</div>
+                </div>
+
+                <div>
+                  <div style="font-size:13px;font-weight:600;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between">
+                    Development API Key
+                    <span class="badge badge-yellow">Test Mode</span>
+                  </div>
+                  <div class="api-key-row">
+                    <div class="api-key-val">aeos_dev_sk_••••••••••••••••••••••••••••••</div>
+                    <button class="btn btn-xs btn-ghost copy-key-btn">📋 Copy</button>
+                    <button class="btn btn-xs btn-ghost regen-key-btn">🔄 Regenerate</button>
+                  </div>
+                  <div style="font-size:11px;color:var(--text-muted);margin-top:6px">Created Mar 3, 2025 · Last used 1 hour ago</div>
+                </div>
+
+                <div>
+                  <div style="font-size:13px;font-weight:600;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between">
+                    Webhook Secret
+                    <span class="badge badge-primary">Active</span>
+                  </div>
+                  <div class="api-key-row">
+                    <div class="api-key-val">whsec_••••••••••••••••••••••••••••••••••</div>
+                    <button class="btn btn-xs btn-ghost copy-key-btn">📋 Copy</button>
+                    <button class="btn btn-xs btn-ghost regen-key-btn">🔄 Regenerate</button>
+                  </div>
+                </div>
+              </div>
+
+              <button class="btn btn-secondary btn-sm" style="margin-top:16px" onclick="showToast('info','New Key','A new API key has been created.')">
+                + Create New API Key
+              </button>
+
+              <div class="settings-section-title" style="margin-top:28px">Webhook Endpoints</div>
+              <div style="display:flex;flex-direction:column;gap:10px">
+                <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--bg-tertiary);border:1px solid var(--border);border-radius:var(--radius-sm)">
+                  <span class="badge badge-green">Active</span>
+                  <code style="font-size:12px;color:var(--text-secondary);flex:1">https://api.acme.io/webhooks/agentos</code>
+                  <button class="btn btn-xs btn-ghost">Edit</button>
+                  <button class="btn btn-xs btn-ghost" style="color:var(--accent-red)">Remove</button>
+                </div>
+              </div>
+              <button class="btn btn-ghost btn-sm" style="margin-top:10px">+ Add Webhook Endpoint</button>
+            </div>
+          </div>
+
+          <!-- NOTIFICATIONS -->
+          <div class="settings-panel" id="panel-notifications">
+            <div class="settings-section">
+              <div class="settings-section-title">Email Notifications</div>
+              <div style="display:flex;flex-direction:column;gap:16px">
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:14px;background:var(--bg-tertiary);border-radius:var(--radius-sm)">
+                  <div><div style="font-size:13px;font-weight:600">Workflow Completion</div><div style="font-size:12px;color:var(--text-muted);margin-top:2px">Get notified when workflows complete</div></div>
+                  <label class="toggle"><input type="checkbox" class="toggle-input" checked><div class="toggle-track"><div class="toggle-thumb"></div></div></label>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:14px;background:var(--bg-tertiary);border-radius:var(--radius-sm)">
+                  <div><div style="font-size:13px;font-weight:600">Agent Errors & Failures</div><div style="font-size:12px;color:var(--text-muted);margin-top:2px">Critical alerts for agent failures</div></div>
+                  <label class="toggle"><input type="checkbox" class="toggle-input" checked><div class="toggle-track"><div class="toggle-thumb"></div></div></label>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:14px;background:var(--bg-tertiary);border-radius:var(--radius-sm)">
+                  <div><div style="font-size:13px;font-weight:600">Weekly Summary Report</div><div style="font-size:12px;color:var(--text-muted);margin-top:2px">Performance digest every Monday</div></div>
+                  <label class="toggle"><input type="checkbox" class="toggle-input" checked><div class="toggle-track"><div class="toggle-thumb"></div></div></label>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:14px;background:var(--bg-tertiary);border-radius:var(--radius-sm)">
+                  <div><div style="font-size:13px;font-weight:600">Billing & Invoice Alerts</div><div style="font-size:12px;color:var(--text-muted);margin-top:2px">Payment confirmations and invoices</div></div>
+                  <label class="toggle"><input type="checkbox" class="toggle-input" checked><div class="toggle-track"><div class="toggle-thumb"></div></div></label>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:14px;background:var(--bg-tertiary);border-radius:var(--radius-sm)">
+                  <div><div style="font-size:13px;font-weight:600">Token Usage Warnings</div><div style="font-size:12px;color:var(--text-muted);margin-top:2px">Alert at 80% and 95% token usage</div></div>
+                  <label class="toggle"><input type="checkbox" class="toggle-input" checked><div class="toggle-track"><div class="toggle-thumb"></div></div></label>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:14px;background:var(--bg-tertiary);border-radius:var(--radius-sm)">
+                  <div><div style="font-size:13px;font-weight:600">Marketing & Product Updates</div><div style="font-size:12px;color:var(--text-muted);margin-top:2px">New features, tips, and announcements</div></div>
+                  <label class="toggle"><input type="checkbox" class="toggle-input"><div class="toggle-track"><div class="toggle-thumb"></div></div></label>
+                </div>
+              </div>
+              <button class="btn btn-primary btn-sm" style="margin-top:16px" onclick="showToast('success','Saved','Notification preferences updated.')">Save Preferences</button>
+            </div>
+          </div>
+
+          <!-- WHATSAPP -->
+          <div class="settings-panel" id="panel-whatsapp">
+            <div class="settings-section">
+              <div class="settings-section-title">WhatsApp Business Integration</div>
+              <div style="padding:20px;background:linear-gradient(135deg,rgba(37,211,102,.08),rgba(37,211,102,.04));border:1px solid rgba(37,211,102,.2);border-radius:var(--radius-md);margin-bottom:24px;display:flex;gap:16px;align-items:center">
+                <div style="font-size:32px">💬</div>
+                <div>
+                  <div style="font-size:14px;font-weight:700;color:#34d399">WhatsApp Business API Connected</div>
+                  <div style="font-size:13px;color:var(--text-secondary);margin-top:2px">Phone: +91 98765 43210 · Account: Acme Technologies</div>
+                </div>
+                <span class="badge badge-green" style="margin-left:auto">Connected</span>
+              </div>
+
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+                <div class="form-group"><label class="form-label">Business Phone Number</label><input type="tel" class="form-input" value="+91 98765 43210"></div>
+                <div class="form-group"><label class="form-label">Business Account Name</label><input type="text" class="form-input" value="Acme Technologies"></div>
+                <div class="form-group"><label class="form-label">WABA ID</label><input type="text" class="form-input" value="114293847561023"></div>
+                <div class="form-group"><label class="form-label">Access Token</label><input type="password" class="form-input" value="EAAxxxxxxxxxx"></div>
+              </div>
+
+              <div class="settings-section-title" style="margin-top:24px">Auto-Reply Settings</div>
+              <div style="display:flex;flex-direction:column;gap:14px">
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:14px;background:var(--bg-tertiary);border-radius:var(--radius-sm)">
+                  <div><div style="font-size:13px;font-weight:600">Enable Auto-Reply</div><div style="font-size:12px;color:var(--text-muted)">Let AI handle incoming messages automatically</div></div>
+                  <label class="toggle"><input type="checkbox" class="toggle-input" checked><div class="toggle-track"><div class="toggle-thumb"></div></div></label>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:14px;background:var(--bg-tertiary);border-radius:var(--radius-sm)">
+                  <div><div style="font-size:13px;font-weight:600">Human Escalation</div><div style="font-size:12px;color:var(--text-muted)">Escalate complex queries to human agents</div></div>
+                  <label class="toggle"><input type="checkbox" class="toggle-input" checked><div class="toggle-track"><div class="toggle-thumb"></div></div></label>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Escalation Trigger Keywords (comma-separated)</label>
+                  <input type="text" class="form-input" value="refund, complaint, legal, cancel, human, agent">
+                </div>
+              </div>
+              <button class="btn btn-primary btn-sm" style="margin-top:16px" onclick="showToast('success','Saved','WhatsApp settings updated.')">Save WhatsApp Settings</button>
+            </div>
+          </div>
+
+          <!-- INTEGRATIONS -->
+          <div class="settings-panel" id="panel-integrations">
+            <div class="settings-section">
+              <div class="settings-section-title">Connected Integrations</div>
+              <div style="display:flex;flex-direction:column;gap:12px">
+                <div style="display:flex;align-items:center;gap:14px;padding:16px;background:var(--bg-tertiary);border:1px solid var(--border);border-radius:var(--radius-md)">
+                  <div style="font-size:28px">📧</div>
+                  <div style="flex:1"><div style="font-size:14px;font-weight:600">Gmail / Google Workspace</div><div style="font-size:12px;color:var(--text-muted);margin-top:2px">rahul@acme.io · Syncing 847 contacts</div></div>
+                  <span class="badge badge-green">Connected</span>
+                  <button class="btn btn-xs btn-ghost" style="color:var(--accent-red)">Disconnect</button>
+                </div>
+                <div style="display:flex;align-items:center;gap:14px;padding:16px;background:var(--bg-tertiary);border:1px solid var(--border);border-radius:var(--radius-md)">
+                  <div style="font-size:28px">📊</div>
+                  <div style="flex:1"><div style="font-size:14px;font-weight:600">Google Sheets</div><div style="font-size:12px;color:var(--text-muted);margin-top:2px">Connected · 12 sheets linked</div></div>
+                  <span class="badge badge-green">Connected</span>
+                  <button class="btn btn-xs btn-ghost" style="color:var(--accent-red)">Disconnect</button>
+                </div>
+                <div style="display:flex;align-items:center;gap:14px;padding:16px;background:var(--bg-tertiary);border:1px solid var(--border);border-radius:var(--radius-md)">
+                  <div style="font-size:28px">💼</div>
+                  <div style="flex:1"><div style="font-size:14px;font-weight:600">Slack</div><div style="font-size:12px;color:var(--text-muted);margin-top:2px">Workspace: Acme Technologies · 3 channels</div></div>
+                  <span class="badge badge-green">Connected</span>
+                  <button class="btn btn-xs btn-ghost" style="color:var(--accent-red)">Disconnect</button>
+                </div>
+                <div style="display:flex;align-items:center;gap:14px;padding:16px;background:var(--bg-tertiary);border:1px solid rgba(99,102,241,.2);border-radius:var(--radius-md)">
+                  <div style="font-size:28px">🎬</div>
+                  <div style="flex:1"><div style="font-size:14px;font-weight:600">YouTube API</div><div style="font-size:12px;color:var(--text-muted);margin-top:2px">Not connected</div></div>
+                  <button class="btn btn-primary btn-sm" onclick="showToast('info','Connecting','Redirecting to Google OAuth...')">Connect</button>
+                </div>
+                <div style="display:flex;align-items:center;gap:14px;padding:16px;background:var(--bg-tertiary);border:1px solid rgba(99,102,241,.2);border-radius:var(--radius-md)">
+                  <div style="font-size:28px">🏦</div>
+                  <div style="flex:1"><div style="font-size:14px;font-weight:600">Razorpay / Stripe</div><div style="font-size:12px;color:var(--text-muted);margin-top:2px">Not connected — for payment automation</div></div>
+                  <button class="btn btn-primary btn-sm" onclick="showToast('info','Connecting','Redirecting to Razorpay...')">Connect</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- APPEARANCE -->
+          <div class="settings-panel" id="panel-appearance">
+            <div class="settings-section">
+              <div class="settings-section-title">Theme & Display</div>
+              <div style="display:flex;flex-direction:column;gap:16px">
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:14px;background:var(--bg-tertiary);border-radius:var(--radius-sm)">
+                  <div>
+                    <div style="font-size:13px;font-weight:600">Dark Mode</div>
+                    <div style="font-size:12px;color:var(--text-muted)">Switch between dark and light theme</div>
+                  </div>
+                  <label class="toggle">
+                    <input type="checkbox" class="toggle-input" id="darkmode-toggle" checked>
+                    <div class="toggle-track"><div class="toggle-thumb"></div></div>
+                    <span class="toggle-label" data-on="Dark" data-off="Light">Dark</span>
+                  </label>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:14px;background:var(--bg-tertiary);border-radius:var(--radius-sm)">
+                  <div><div style="font-size:13px;font-weight:600">Compact Mode</div><div style="font-size:12px;color:var(--text-muted)">Reduce spacing for more content density</div></div>
+                  <label class="toggle"><input type="checkbox" class="toggle-input"><div class="toggle-track"><div class="toggle-thumb"></div></div></label>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:14px;background:var(--bg-tertiary);border-radius:var(--radius-sm)">
+                  <div><div style="font-size:13px;font-weight:600">Animations</div><div style="font-size:12px;color:var(--text-muted)">Enable smooth transitions and animations</div></div>
+                  <label class="toggle"><input type="checkbox" class="toggle-input" checked><div class="toggle-track"><div class="toggle-thumb"></div></div></label>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Language</label>
+                  <select class="form-select"><option>English (India)</option><option>Hindi</option><option>Tamil</option><option>Telugu</option></select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Timezone</label>
+                  <select class="form-select"><option>Asia/Kolkata (IST, UTC+5:30)</option><option>UTC</option><option>America/New_York</option></select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECURITY -->
+          <div class="settings-panel" id="panel-security">
+            <div class="settings-section">
+              <div class="settings-section-title">Change Password</div>
+              <div style="display:flex;flex-direction:column;gap:14px;max-width:400px">
+                <div class="form-group"><label class="form-label">Current Password</label><input type="password" class="form-input" placeholder="••••••••"></div>
+                <div class="form-group"><label class="form-label">New Password</label><input type="password" class="form-input" placeholder="Create a strong password"></div>
+                <div class="form-group"><label class="form-label">Confirm New Password</label><input type="password" class="form-input" placeholder="Repeat new password"></div>
+                <button class="btn btn-primary btn-sm" onclick="showToast('success','Updated','Password changed successfully.')">Update Password</button>
+              </div>
+              <div class="settings-section-title" style="margin-top:28px">Two-Factor Authentication</div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:14px;background:var(--bg-tertiary);border-radius:var(--radius-sm);max-width:500px">
+                <div><div style="font-size:13px;font-weight:600">Enable 2FA via Authenticator App</div><div style="font-size:12px;color:var(--text-muted)">Add extra security to your account</div></div>
+                <button class="btn btn-secondary btn-sm" onclick="showToast('info','2FA','Scan QR code in your authenticator app.')">Enable 2FA</button>
+              </div>
+              <div class="settings-section-title" style="margin-top:28px">Active Sessions</div>
+              <div style="display:flex;flex-direction:column;gap:10px;max-width:500px">
+                <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--bg-tertiary);border-radius:var(--radius-sm)">
+                  <div style="font-size:20px">💻</div>
+                  <div style="flex:1"><div style="font-size:13px;font-weight:600">Chrome · Windows · India</div><div style="font-size:11px;color:var(--text-muted)">Current session · Active now</div></div>
+                  <span class="badge badge-green">Current</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--bg-tertiary);border-radius:var(--radius-sm)">
+                  <div style="font-size:20px">📱</div>
+                  <div style="flex:1"><div style="font-size:13px;font-weight:600">Safari · iPhone · India</div><div style="font-size:11px;color:var(--text-muted)">Last active 2 hours ago</div></div>
+                  <button class="btn btn-xs btn-ghost" style="color:var(--accent-red)">Revoke</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TEAM -->
+          <div class="settings-panel" id="panel-team">
+            <div class="settings-section">
+              <div class="settings-section-title" style="display:flex;justify-content:space-between;align-items:center">
+                Team Members
+                <button class="btn btn-primary btn-sm" onclick="showToast('info','Invite','Team invite link copied!')">+ Invite Member</button>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px">
+                <div style="display:flex;align-items:center;gap:14px;padding:14px;background:var(--bg-tertiary);border:1px solid var(--border);border-radius:var(--radius-md)">
+                  <div class="avatar avatar-sm" style="background:var(--grad-primary)">R</div>
+                  <div style="flex:1"><div style="font-size:13px;font-weight:600">Rahul Sharma (You)</div><div style="font-size:12px;color:var(--text-muted)">rahul@acme.io</div></div>
+                  <span class="badge badge-primary">Owner</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:14px;padding:14px;background:var(--bg-tertiary);border:1px solid var(--border);border-radius:var(--radius-md)">
+                  <div class="avatar avatar-sm" style="background:linear-gradient(135deg,#10b981,#06b6d4)">P</div>
+                  <div style="flex:1"><div style="font-size:13px;font-weight:600">Priya Nair</div><div style="font-size:12px;color:var(--text-muted)">priya@acme.io</div></div>
+                  <span class="badge badge-cyan">Admin</span>
+                  <button class="btn btn-xs btn-ghost">Manage</button>
+                </div>
+                <div style="display:flex;align-items:center;gap:14px;padding:14px;background:var(--bg-tertiary);border:1px solid var(--border);border-radius:var(--radius-md)">
+                  <div class="avatar avatar-sm" style="background:linear-gradient(135deg,#f97316,#ec4899)">A</div>
+                  <div style="flex:1"><div style="font-size:13px;font-weight:600">Arjun Mehta</div><div style="font-size:12px;color:var(--text-muted)">arjun@acme.io</div></div>
+                  <span class="badge badge-gray">Member</span>
+                  <button class="btn btn-xs btn-ghost">Manage</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgentOS — Workflow Builder</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    .wf-canvas-inner { position:relative; width:100%; height:100%; min-height:500px; }
+    .node-delete-btn { position:absolute;top:6px;right:6px;width:18px;height:18px;border-radius:50%;background:rgba(239,68,68,.2);color:var(--accent-red);font-size:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;transition:opacity .2s; border:none; }
+    .wf-canvas-node:hover .node-delete-btn { opacity:1; }
+    .wf-chain-node { display:flex;align-items:center;gap:6px; }
+    .wf-chain-label { font-size:12px;background:var(--bg-tertiary);border:1px solid var(--border);border-radius:var(--radius-sm);padding:5px 10px;color:var(--text-secondary); }
+    .wf-chain-arrow { font-size:14px;color:var(--text-muted); }
+    .wf-node-chain  { display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:12px; }
+    .wf-list-item   { margin-bottom:16px; }
+    .wf-properties  { background:var(--bg-secondary);border-left:1px solid var(--border);padding:16px;width:240px;flex-shrink:0;overflow-y:auto; }
+    .wf-properties-title { font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin-bottom:12px; }
+    .builder-wrap   { display:flex;height:calc(100vh - var(--topbar-h) - 113px); }
+    .builder-canvas { flex:1;overflow:hidden;position:relative; }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo"><div class="logo-mark">A</div><span class="sidebar-logo-text">AgentOS</span></div>
+      <div class="sidebar-toggle" id="sidebarToggle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <a href="dashboard.html" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="nav-label">Dashboard</span></a>
+      <a href="marketplace.html" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/></svg><span class="nav-label">Marketplace</span></a>
+      <a href="workflows.html" class="nav-item active"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/></svg><span class="nav-label">Workflows</span></a>
+      <div class="nav-section-label" style="margin-top:8px">Analytics</div>
+      <a href="analytics.html" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span class="nav-label">Analytics</span></a>
+      <div class="nav-section-label" style="margin-top:8px">Account</div>
+      <a href="billing.html" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/></svg><span class="nav-label">Billing</span></a>
+      <a href="settings.html" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg><span class="nav-label">Settings</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="avatar avatar-sm">R</div>
+        <div class="sidebar-user-info"><div class="sidebar-user-name">Rahul Sharma</div><div class="sidebar-user-plan">Growth Plan</div></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <header class="topbar">
+      <div><div class="topbar-title">Workflow Builder</div><div class="topbar-breadcrumb">Design · Automate · Deploy</div></div>
+      <div class="topbar-actions" style="margin-left:auto">
+        <div style="position:relative"><button class="topbar-icon-btn notif-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg><div class="notif-badge"></div></button></div>
+        <div class="user-menu"><div class="user-menu-trigger"><div class="avatar avatar-sm">R</div><svg class="user-menu-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="dropdown-menu"><div class="dropdown-item danger" onclick="window.location.href='login.html'">Sign Out</div></div></div>
+      </div>
+    </header>
+
+    <div class="page-content" style="padding-bottom:0">
+      <!-- View Tabs -->
+      <div style="display:flex;gap:0;margin-bottom:16px;border-bottom:1px solid var(--border)">
+        <button onclick="showView('list')" id="btn-list" style="padding:10px 20px;border-bottom:2px solid var(--primary);color:var(--text-primary);font-weight:600;background:none;border-top:none;border-left:none;border-right:none;font-family:inherit;cursor:pointer;font-size:14px">📋 My Workflows</button>
+        <button onclick="showView('builder')" id="btn-builder" style="padding:10px 20px;border:none;border-bottom:2px solid transparent;color:var(--text-secondary);background:none;font-family:inherit;cursor:pointer;font-size:14px">🔧 Builder</button>
+      </div>
+
+      <!-- LIST VIEW -->
+      <div id="view-list">
+        <div class="flex justify-between items-center" style="margin-bottom:16px">
+          <div class="text-sm text-secondary">4 workflows · 2 active</div>
+          <button class="btn btn-primary btn-sm" onclick="showView('builder')">+ New Workflow</button>
+        </div>
+        <div class="workflow-list"></div>
+      </div>
+
+      <!-- BUILDER VIEW -->
+      <div id="view-builder" style="display:none">
+        <!-- Builder Toolbar -->
+        <div class="wf-toolbar">
+          <input type="text" class="form-input" style="width:200px;padding:7px 12px;font-size:13px" value="Customer Onboarding v3" placeholder="Workflow name...">
+          <span class="badge badge-green" style="margin-left:4px">Active</span>
+          <div style="flex:1"></div>
+          <button class="btn btn-xs btn-ghost" data-action="zoom-out">－ Zoom</button>
+          <button class="btn btn-xs btn-ghost" data-action="zoom-in">＋ Zoom</button>
+          <button class="btn btn-xs btn-secondary" data-action="auto-arrange">⊞ Auto Arrange</button>
+          <button class="btn btn-xs btn-ghost" data-action="clear">🗑 Clear</button>
+          <button class="btn btn-xs btn-secondary" data-action="save">💾 Save</button>
+          <button class="btn btn-sm btn-primary" data-action="run">▶ Run</button>
+        </div>
+
+        <div class="builder-wrap">
+          <!-- Node Palette -->
+          <div class="wf-panel" style="width:220px">
+            <div class="wf-panel-title">Node Types</div>
+            <div class="wf-node-palette">
+              <div class="wf-palette-node" data-type="trigger" data-label="Trigger" draggable="true">
+                <span style="font-size:18px">⚡</span>
+                <div>
+                  <div style="font-size:13px;font-weight:600">Trigger</div>
+                  <div style="font-size:11px;color:var(--text-muted)">Start of workflow</div>
+                </div>
+              </div>
+              <div class="wf-palette-node" data-type="ai" data-label="AI Agent" draggable="true">
+                <span style="font-size:18px">🤖</span>
+                <div>
+                  <div style="font-size:13px;font-weight:600">AI Agent</div>
+                  <div style="font-size:11px;color:var(--text-muted)">Process with AI</div>
+                </div>
+              </div>
+              <div class="wf-palette-node" data-type="approval" data-label="Human Approval" draggable="true">
+                <span style="font-size:18px">👤</span>
+                <div>
+                  <div style="font-size:13px;font-weight:600">Human Approval</div>
+                  <div style="font-size:11px;color:var(--text-muted)">Review gate</div>
+                </div>
+              </div>
+              <div class="wf-palette-node" data-type="action" data-label="Send Message" draggable="true">
+                <span style="font-size:18px">📤</span>
+                <div>
+                  <div style="font-size:13px;font-weight:600">Action</div>
+                  <div style="font-size:11px;color:var(--text-muted)">Execute action</div>
+                </div>
+              </div>
+              <div class="wf-palette-node" data-type="condition" data-label="Condition" draggable="true">
+                <span style="font-size:18px">🔀</span>
+                <div>
+                  <div style="font-size:13px;font-weight:600">Condition</div>
+                  <div style="font-size:11px;color:var(--text-muted)">Branch logic</div>
+                </div>
+              </div>
+              <div class="wf-palette-node" data-type="delay" data-label="Delay" draggable="true">
+                <span style="font-size:18px">⏱️</span>
+                <div>
+                  <div style="font-size:13px;font-weight:600">Delay</div>
+                  <div style="font-size:11px;color:var(--text-muted)">Wait / Schedule</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="wf-panel-title" style="margin-top:20px">Integrations</div>
+            <div class="wf-node-palette">
+              <div class="wf-palette-node" data-type="action" data-label="WhatsApp" draggable="true"><span>💬</span><div style="font-size:12px;font-weight:600">WhatsApp</div></div>
+              <div class="wf-palette-node" data-type="action" data-label="Send Email" draggable="true"><span>📧</span><div style="font-size:12px;font-weight:600">Email</div></div>
+              <div class="wf-palette-node" data-type="action" data-label="Slack Notify" draggable="true"><span>💼</span><div style="font-size:12px;font-weight:600">Slack</div></div>
+              <div class="wf-palette-node" data-type="action" data-label="Update CRM" draggable="true"><span>📊</span><div style="font-size:12px;font-weight:600">CRM</div></div>
+            </div>
+          </div>
+
+          <!-- Canvas -->
+          <div class="builder-canvas">
+            <div class="wf-canvas" style="height:100%;overflow:hidden">
+              <svg class="wf-canvas-svg" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></svg>
+              <div class="wf-canvas-inner"></div>
+            </div>
+          </div>
+
+          <!-- Properties Panel -->
+          <div class="wf-properties">
+            <div class="wf-properties-title">Properties</div>
+            <div class="form-group">
+              <label class="form-label">Node Name</label>
+              <input type="text" class="form-input" data-prop="name" placeholder="Node name">
+            </div>
+            <div class="form-group" style="margin-top:12px">
+              <label class="form-label">Node Type</label>
+              <select class="form-select" data-prop="type">
+                <option value="trigger">Trigger</option>
+                <option value="ai">AI Agent</option>
+                <option value="approval">Human Approval</option>
+                <option value="action">Action</option>
+                <option value="condition">Condition</option>
+                <option value="delay">Delay</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-top:12px">
+              <label class="form-label">Description</label>
+              <textarea class="form-input" rows="3" placeholder="Describe this node..." style="resize:none"></textarea>
+            </div>
+            <div class="form-group" style="margin-top:12px">
+              <label class="form-label">Timeout (seconds)</label>
+              <input type="number" class="form-input" value="30" min="1">
+            </div>
+            <div class="form-group" style="margin-top:12px">
+              <label class="form-label">Retry on failure</label>
+              <label class="toggle">
+                <input type="checkbox" class="toggle-input" checked>
+                <div class="toggle-track"><div class="toggle-thumb"></div></div>
+                <span class="toggle-label" data-on="Enabled" data-off="Disabled">Enabled</span>
+              </label>
+            </div>
+            <div style="margin-top:16px">
+              <button class="btn btn-danger btn-xs btn-full" style="background:rgba(239,68,68,.15);color:var(--accent-red);border:1px solid rgba(239,68,68,.2)" onclick="if(state.selectedNode)deleteNode(state.selectedNode.id)">
+                🗑 Delete Node
+              </button>
+            </div>
+
+            <div class="wf-panel-title" style="margin-top:20px">Execution Stats</div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div style="display:flex;justify-content:space-between;font-size:12px">
+                <span class="text-muted">Total runs</span><span class="font-semi">2,847</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:12px">
+                <span class="text-muted">Success rate</span><span class="font-semi text-green">98.4%</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:12px">
+                <span class="text-muted">Avg duration</span><span class="font-semi">1.2s</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:12px">
+                <span class="text-muted">Last run</span><span class="font-semi">2 min ago</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+<script src="js/workflow.js"></script>
+<script>
+  function showView(view) {
+    document.getElementById('view-list').style.display    = view==='list' ? '' : 'none';
+    document.getElementById('view-builder').style.display = view==='builder' ? '' : 'none';
+    document.getElementById('btn-list').style.cssText = view==='list'
+      ? 'padding:10px 20px;border-bottom:2px solid var(--primary);color:var(--text-primary);font-weight:600;background:none;border-top:none;border-left:none;border-right:none;font-family:inherit;cursor:pointer;font-size:14px'
+      : 'padding:10px 20px;border:none;border-bottom:2px solid transparent;color:var(--text-secondary);background:none;font-family:inherit;cursor:pointer;font-size:14px';
+    document.getElementById('btn-builder').style.cssText = view==='builder'
+      ? 'padding:10px 20px;border-bottom:2px solid var(--primary);color:var(--text-primary);font-weight:600;background:none;border-top:none;border-left:none;border-right:none;font-family:inherit;cursor:pointer;font-size:14px'
+      : 'padding:10px 20px;border:none;border-bottom:2px solid transparent;color:var(--text-secondary);background:none;font-family:inherit;cursor:pointer;font-size:14px';
+  }
+</script>
+</body>
+</html>

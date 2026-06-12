@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgentOS — Billing</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+<div class="app-shell">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo"><div class="logo-mark">A</div><span class="sidebar-logo-text">AgentOS</span></div>
+      <div class="sidebar-toggle" id="sidebarToggle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <a href="dashboard.html" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="nav-label">Dashboard</span></a>
+      <a href="marketplace.html" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/></svg><span class="nav-label">Marketplace</span></a>
+      <a href="workflows.html" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/></svg><span class="nav-label">Workflows</span></a>
+      <div class="nav-section-label" style="margin-top:8px">Analytics</div>
+      <a href="analytics.html" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span class="nav-label">Analytics</span></a>
+      <div class="nav-section-label" style="margin-top:8px">Account</div>
+      <a href="billing.html" class="nav-item active"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg><span class="nav-label">Billing</span></a>
+      <a href="settings.html" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg><span class="nav-label">Settings</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user"><div class="avatar avatar-sm">R</div><div class="sidebar-user-info"><div class="sidebar-user-name">Rahul Sharma</div><div class="sidebar-user-plan">Growth Plan</div></div></div>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <header class="topbar">
+      <div><div class="topbar-title">Billing & Subscription</div><div class="topbar-breadcrumb">Manage your plan & invoices</div></div>
+      <div class="topbar-actions" style="margin-left:auto">
+        <div style="position:relative"><button class="topbar-icon-btn notif-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg><div class="notif-badge"></div></button></div>
+        <div class="user-menu"><div class="user-menu-trigger"><div class="avatar avatar-sm">R</div><svg class="user-menu-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="dropdown-menu"><div class="dropdown-item danger" onclick="window.location.href='login.html'">Sign Out</div></div></div>
+      </div>
+    </header>
+
+    <div class="page-content">
+
+      <!-- Current Usage Banner -->
+      <div style="background:linear-gradient(135deg,rgba(99,102,241,.12),rgba(139,92,246,.08));border:1px solid rgba(99,102,241,.25);border-radius:var(--radius-lg);padding:24px 28px;margin-bottom:28px;display:flex;align-items:center;gap:24px;flex-wrap:wrap">
+        <div>
+          <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--primary-light);margin-bottom:4px">Current Plan</div>
+          <div style="font-size:22px;font-weight:800;letter-spacing:-.02em">Growth Plan</div>
+          <div style="font-size:13px;color:var(--text-secondary);margin-top:2px">Billing cycle: Monthly · Next bill on June 26, 2025</div>
+        </div>
+        <div style="flex:1;min-width:200px">
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+            <span style="font-size:13px;color:var(--text-secondary)">Token Usage</span>
+            <span style="font-size:13px;font-weight:600">4.9M / 5M</span>
+          </div>
+          <div class="progress-bar" style="height:8px">
+            <div class="progress-fill" style="background:linear-gradient(135deg,#f59e0b,#ef4444)" data-width="78%" style="width:0"></div>
+          </div>
+          <div style="font-size:11px;color:var(--accent-yellow);margin-top:4px">⚠️ 78% used — consider upgrading</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <button class="btn btn-primary" onclick="showToast('info','Upgrade','Redirecting to upgrade...')">⬆ Upgrade to Enterprise</button>
+          <button class="btn btn-ghost btn-sm" onclick="showToast('info','Portal','Opening billing portal...')">Manage Payment Method</button>
+        </div>
+      </div>
+
+      <!-- Plan Cards -->
+      <div class="page-header"><div class="page-title">Available Plans</div></div>
+      <div class="billing-plans">
+        <div class="bill-plan">
+          <div class="bill-plan-name">Starter</div>
+          <div class="bill-price">₹0</div>
+          <div class="bill-period">Free forever</div>
+          <div class="bill-features">
+            <div class="bill-feature"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20,6 9,17 4,12"/></svg>3 AI Agents</div>
+            <div class="bill-feature"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20,6 9,17 4,12"/></svg>5 Workflows</div>
+            <div class="bill-feature"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20,6 9,17 4,12"/></svg>10K tokens/month</div>
+            <div class="bill-feature"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span style="color:var(--text-muted)">WhatsApp Integration</span></div>
+          </div>
+          <button class="btn btn-secondary btn-full">Downgrade</button>
+        </div>
+
+        <div class="bill-plan current">
+          <div class="bill-plan-name">Growth</div>
+          <div class="bill-price text-gradient">₹4,999</div>
+          <div class="bill-period">/month</div>
+          <div class="bill-features">
+            <div class="bill-feature"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20,6 9,17 4,12"/></svg>20 AI Agents</div>
+            <div class="bill-feature"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20,6 9,17 4,12"/></svg>Unlimited Workflows</div>
+            <div class="bill-feature"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20,6 9,17 4,12"/></svg>5M tokens/month</div>
+            <div class="bill-feature"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20,6 9,17 4,12"/></svg>WhatsApp Integration</div>
+            <div class="bill-feature"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20,6 9,17 4,12"/></svg>Priority Support</div>
+          </div>
+          <button class="btn btn-secondary btn-full" disabled>Current Plan ✓</button>
+        </div>
+
+        <div class="bill-plan">
+          <div class="bill-plan-name">Enterprise</div>
+          <div class="bill-price">Custom</div>
+          <div class="bill-period">Contact Sales</div>
+          <div class="bill-features">
+            <div class="bill-feature"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20,6 9,17 4,12"/></svg>Unlimited Agents</div>
+            <div class="bill-feature"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20,6 9,17 4,12"/></svg>Custom Integrations</div>
+            <div class="bill-feature"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20,6 9,17 4,12"/></svg>Dedicated Infrastructure</div>
+            <div class="bill-feature"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20,6 9,17 4,12"/></svg>99.99% SLA</div>
+            <div class="bill-feature"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20,6 9,17 4,12"/></svg>Dedicated CSM</div>
+          </div>
+          <button class="btn btn-primary btn-full" onclick="showToast('info','Sales Team','Our team will reach out shortly!')">Contact Sales →</button>
+        </div>
+      </div>
+
+      <!-- Usage Metrics -->
+      <div class="page-header" style="margin-top:32px"><div class="page-title">Usage This Month</div></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px">
+        <div class="stat-card">
+          <div class="stat-header"><div class="stat-icon" style="background:rgba(99,102,241,.15)">🤖</div><span class="badge badge-green" style="margin-left:auto">4 / 20</span></div>
+          <div class="stat-value">4</div>
+          <div class="stat-label">Active Agents</div>
+          <div class="progress-bar" style="margin-top:12px"><div class="progress-fill" data-width="20%" style="width:0"></div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-header"><div class="stat-icon" style="background:rgba(6,182,212,.15)">⚡</div><span class="badge badge-yellow" style="margin-left:auto">78%</span></div>
+          <div class="stat-value">4.9M</div>
+          <div class="stat-label">Tokens Used (of 5M)</div>
+          <div class="progress-bar" style="margin-top:12px"><div class="progress-fill" style="background:linear-gradient(135deg,#f59e0b,#ef4444)" data-width="78%" style="width:0"></div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-header"><div class="stat-icon" style="background:rgba(16,185,129,.15)">🔄</div><span class="badge badge-green" style="margin-left:auto">Unlimited</span></div>
+          <div class="stat-value">52,847</div>
+          <div class="stat-label">Workflow Executions</div>
+          <div class="progress-bar" style="margin-top:12px"><div class="progress-fill progress-fill-green" data-width="100%" style="width:0"></div></div>
+        </div>
+      </div>
+
+      <!-- Invoice Table -->
+      <div class="page-header flex justify-between items-center">
+        <div class="page-title">Invoice History</div>
+        <button class="btn btn-secondary btn-sm">⬇ Download All</button>
+      </div>
+      <div class="invoice-table">
+        <div class="invoice-header">
+          <div>Invoice</div><div>Date</div><div>Plan</div><div>Amount</div><div>Status</div>
+        </div>
+        <div class="invoice-row">
+          <div><div style="font-weight:600;font-size:13px">INV-2025-0526</div><div style="font-size:11px;color:var(--text-muted)">May 2025</div></div>
+          <div class="text-sm text-secondary">May 26, 2025</div>
+          <div><span class="badge badge-primary">Growth</span></div>
+          <div class="font-semi">₹4,999</div>
+          <div><span class="badge badge-green">Paid</span></div>
+          <div style="display:none"><!-- extra col --></div>
+        </div>
+        <div class="invoice-row">
+          <div><div style="font-weight:600;font-size:13px">INV-2025-0426</div><div style="font-size:11px;color:var(--text-muted)">Apr 2025</div></div>
+          <div class="text-sm text-secondary">Apr 26, 2025</div>
+          <div><span class="badge badge-primary">Growth</span></div>
+          <div class="font-semi">₹4,999</div>
+          <div><span class="badge badge-green">Paid</span></div>
+        </div>
+        <div class="invoice-row">
+          <div><div style="font-weight:600;font-size:13px">INV-2025-0326</div><div style="font-size:11px;color:var(--text-muted)">Mar 2025</div></div>
+          <div class="text-sm text-secondary">Mar 26, 2025</div>
+          <div><span class="badge badge-primary">Growth</span></div>
+          <div class="font-semi">₹4,999</div>
+          <div><span class="badge badge-green">Paid</span></div>
+        </div>
+        <div class="invoice-row">
+          <div><div style="font-weight:600;font-size:13px">INV-2025-0226</div><div style="font-size:11px;color:var(--text-muted)">Feb 2025</div></div>
+          <div class="text-sm text-secondary">Feb 26, 2025</div>
+          <div><span class="badge badge-gray">Starter</span></div>
+          <div class="font-semi">₹0</div>
+          <div><span class="badge badge-green">Free</span></div>
+        </div>
+        <div class="invoice-row">
+          <div><div style="font-weight:600;font-size:13px">INV-2025-0126</div><div style="font-size:11px;color:var(--text-muted)">Jan 2025</div></div>
+          <div class="text-sm text-secondary">Jan 26, 2025</div>
+          <div><span class="badge badge-gray">Starter</span></div>
+          <div class="font-semi">₹0</div>
+          <div><span class="badge badge-green">Free</span></div>
+        </div>
+      </div>
+
+      <!-- Payment Method -->
+      <div class="dash-card" style="margin-top:24px">
+        <div class="dash-card-header"><div class="dash-card-title">Payment Method</div><button class="btn btn-xs btn-secondary" onclick="showToast('info','Update','Open billing portal to update.')">Update</button></div>
+        <div style="display:flex;align-items:center;gap:14px;padding:12px;background:var(--bg-tertiary);border:1px solid var(--border);border-radius:var(--radius-md)">
+          <div style="width:44px;height:30px;background:linear-gradient(135deg,#1a1fcf,#2563eb);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#fff;letter-spacing:.05em">VISA</div>
+          <div>
+            <div style="font-size:14px;font-weight:600">•••• •••• •••• 4242</div>
+            <div style="font-size:12px;color:var(--text-muted)">Expires 09/2027 · Rahul Sharma</div>
+          </div>
+          <span class="badge badge-green" style="margin-left:auto">Primary</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

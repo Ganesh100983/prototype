@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgentOS — Marketplace</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    .wf-chain-node,.wf-chain-label,.wf-chain-arrow { display:none; }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- SIDEBAR (same across all pages) -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <div class="logo-mark">A</div>
+        <span class="sidebar-logo-text">AgentOS</span>
+      </div>
+      <div class="sidebar-toggle" id="sidebarToggle">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <a href="dashboard.html" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="nav-label">Dashboard</span></a>
+      <a href="marketplace.html" class="nav-item active"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg><span class="nav-label">Marketplace</span></a>
+      <a href="#installed" class="nav-item" id="installedTab"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42"/></svg><span class="nav-label">Installed Agents</span><span class="nav-badge">4</span></a>
+      <a href="workflows.html" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/></svg><span class="nav-label">Workflows</span></a>
+      <div class="nav-section-label" style="margin-top:8px">Analytics</div>
+      <a href="analytics.html" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span class="nav-label">Analytics</span></a>
+      <div class="nav-section-label" style="margin-top:8px">Account</div>
+      <a href="billing.html" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg><span class="nav-label">Billing</span></a>
+      <a href="settings.html" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg><span class="nav-label">Settings</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="avatar avatar-sm">R</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name">Rahul Sharma</div>
+          <div class="sidebar-user-plan">Growth Plan</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <header class="topbar">
+      <div>
+        <div class="topbar-title">Marketplace</div>
+        <div class="topbar-breadcrumb">Discover & Install AI Agents</div>
+      </div>
+      <div class="topbar-search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="text" placeholder="Search agents..." id="marketplace-search">
+      </div>
+      <div class="topbar-actions">
+        <div style="position:relative">
+          <button class="topbar-icon-btn notif-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg>
+            <div class="notif-badge"></div>
+          </button>
+        </div>
+        <div class="user-menu">
+          <div class="user-menu-trigger">
+            <div class="avatar avatar-sm">R</div>
+            <svg class="user-menu-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="dropdown-menu">
+            <div class="dropdown-item danger" onclick="window.location.href='login.html'">Sign Out</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-content">
+      <!-- Section Tabs -->
+      <div style="display:flex;gap:0;margin-bottom:24px;border-bottom:1px solid var(--border)">
+        <button class="filter-tab active" id="tab-marketplace" onclick="switchTab('marketplace')" style="padding:10px 20px;border-bottom:2px solid var(--primary);border-radius:0;color:var(--text-primary)">
+          🛒 Marketplace
+        </button>
+        <button class="filter-tab" id="tab-installed" onclick="switchTab('installed')" style="padding:10px 20px;border-bottom:2px solid transparent;border-radius:0">
+          ✅ Installed (4)
+        </button>
+      </div>
+
+      <!-- MARKETPLACE PANEL -->
+      <div id="panel-marketplace">
+        <!-- Filters -->
+        <div class="marketplace-filters">
+          <div class="filter-tabs">
+            <button class="filter-tab active" data-filter="all">All</button>
+            <button class="filter-tab" data-filter="sales">Sales</button>
+            <button class="filter-tab" data-filter="marketing">Marketing</button>
+            <button class="filter-tab" data-filter="finance">Finance</button>
+            <button class="filter-tab" data-filter="content">Content</button>
+            <button class="filter-tab" data-filter="operations">Operations</button>
+          </div>
+          <select class="form-select" style="width:auto;padding:8px 32px 8px 12px;font-size:13px">
+            <option>Sort: Trending</option>
+            <option>Sort: Newest</option>
+            <option>Sort: Top Rated</option>
+            <option>Sort: Most Installs</option>
+          </select>
+        </div>
+
+        <!-- Trending Banner -->
+        <div style="background:linear-gradient(135deg,rgba(99,102,241,.12),rgba(6,182,212,.08));border:1px solid rgba(99,102,241,.2);border-radius:var(--radius-lg);padding:20px 24px;margin-bottom:24px;display:flex;align-items:center;gap:16px">
+          <div style="font-size:32px">🔥</div>
+          <div>
+            <div style="font-size:14px;font-weight:700;color:var(--primary-light)">Trending this week</div>
+            <div style="font-size:13px;color:var(--text-secondary);margin-top:2px">WhatsApp Sales Agent has been installed 847 times this week alone</div>
+          </div>
+          <div class="live-badge" style="margin-left:auto"><span class="live-dot"></span>Live Installs</div>
+        </div>
+
+        <!-- Agents Grid -->
+        <div class="marketplace-grid">
+          <!-- WhatsApp Sales Agent -->
+          <div class="mp-card" data-category="sales">
+            <div class="mp-card-top">
+              <div class="mp-icon" style="background:rgba(37,211,102,.15)">💬</div>
+              <div>
+                <div class="mp-card-title">WhatsApp Sales Agent</div>
+                <div class="mp-card-cat">Sales & CRM</div>
+              </div>
+            </div>
+            <p class="mp-desc">Autonomous WhatsApp agent that qualifies leads, answers queries, follows up automatically, and closes deals 24/7 via WhatsApp Business API.</p>
+            <div class="mp-tags">
+              <span class="mp-tag">WhatsApp</span>
+              <span class="mp-tag">Lead Gen</span>
+              <span class="mp-tag">CRM</span>
+              <span class="mp-tag">Auto-Reply</span>
+            </div>
+            <div class="mp-footer">
+              <div class="mp-rating">⭐ 4.9 <span style="color:var(--text-muted);font-weight:400">(2.1K reviews)</span></div>
+              <div class="mp-installs">8.4K installs</div>
+            </div>
+            <button class="btn btn-primary btn-sm btn-full btn-install">Install Agent</button>
+          </div>
+
+          <!-- Marketing AI -->
+          <div class="mp-card" data-category="marketing">
+            <div class="mp-card-top">
+              <div class="mp-icon" style="background:rgba(99,102,241,.15)">📣</div>
+              <div>
+                <div class="mp-card-title">Marketing AI Agent</div>
+                <div class="mp-card-cat">Marketing & Growth</div>
+              </div>
+            </div>
+            <p class="mp-desc">Creates email campaigns, social media posts, ad copy, and SEO content. A/B tests automatically and optimizes for maximum engagement.</p>
+            <div class="mp-tags">
+              <span class="mp-tag">Email</span>
+              <span class="mp-tag">SEO</span>
+              <span class="mp-tag">Social Media</span>
+              <span class="mp-tag">A/B Test</span>
+            </div>
+            <div class="mp-footer">
+              <div class="mp-rating">⭐ 4.8 <span style="color:var(--text-muted);font-weight:400">(1.4K reviews)</span></div>
+              <div class="mp-installs">5.2K installs</div>
+            </div>
+            <button class="btn btn-primary btn-sm btn-full btn-install">Install Agent</button>
+          </div>
+
+          <!-- Invoice/GST -->
+          <div class="mp-card" data-category="finance">
+            <div class="mp-card-top">
+              <div class="mp-icon" style="background:rgba(245,158,11,.15)">🧾</div>
+              <div>
+                <div class="mp-card-title">Invoice / GST Agent</div>
+                <div class="mp-card-cat">Finance & Accounting</div>
+              </div>
+            </div>
+            <p class="mp-desc">Auto-generates GST-compliant invoices, reconciles payments, files GSTR returns, sends reminders, and maintains financial records in real-time.</p>
+            <div class="mp-tags">
+              <span class="mp-tag">GST</span>
+              <span class="mp-tag">Invoicing</span>
+              <span class="mp-tag">Tally</span>
+              <span class="mp-tag">Compliance</span>
+            </div>
+            <div class="mp-footer">
+              <div class="mp-rating">⭐ 4.9 <span style="color:var(--text-muted);font-weight:400">(892 reviews)</span></div>
+              <div class="mp-installs">3.8K installs</div>
+            </div>
+            <button class="btn btn-primary btn-sm btn-full btn-install">Install Agent</button>
+          </div>
+
+          <!-- YouTube -->
+          <div class="mp-card" data-category="content">
+            <div class="mp-card-top">
+              <div class="mp-icon" style="background:rgba(239,68,68,.15)">🎬</div>
+              <div>
+                <div class="mp-card-title">YouTube Automation Agent</div>
+                <div class="mp-card-cat">Content & Media</div>
+              </div>
+            </div>
+            <p class="mp-desc">Scripts, edits clips, creates thumbnails with AI, optimizes SEO tags and descriptions, schedules uploads, and analyzes performance metrics automatically.</p>
+            <div class="mp-tags">
+              <span class="mp-tag">YouTube</span>
+              <span class="mp-tag">Video SEO</span>
+              <span class="mp-tag">Thumbnail AI</span>
+              <span class="mp-tag">Auto-Upload</span>
+            </div>
+            <div class="mp-footer">
+              <div class="mp-rating">⭐ 4.7 <span style="color:var(--text-muted);font-weight:400">(634 reviews)</span></div>
+              <div class="mp-installs">2.9K installs</div>
+            </div>
+            <button class="btn btn-primary btn-sm btn-full btn-install">Install Agent</button>
+          </div>
+
+          <!-- Customer Support -->
+          <div class="mp-card" data-category="operations">
+            <div class="mp-card-top">
+              <div class="mp-icon" style="background:rgba(6,182,212,.15)">🎧</div>
+              <div>
+                <div class="mp-card-title">Customer Support Agent</div>
+                <div class="mp-card-cat">Operations & Support</div>
+              </div>
+            </div>
+            <p class="mp-desc">Multi-channel AI support agent trained on your docs. Handles tickets, escalates to humans when needed, and learns from every interaction.</p>
+            <div class="mp-tags">
+              <span class="mp-tag">Support</span>
+              <span class="mp-tag">Tickets</span>
+              <span class="mp-tag">Multi-channel</span>
+            </div>
+            <div class="mp-footer">
+              <div class="mp-rating">⭐ 4.8 <span style="color:var(--text-muted);font-weight:400">(1.1K reviews)</span></div>
+              <div class="mp-installs">4.6K installs</div>
+            </div>
+            <button class="btn btn-primary btn-sm btn-full btn-install">Install Agent</button>
+          </div>
+
+          <!-- Lead Qualifier -->
+          <div class="mp-card" data-category="sales">
+            <div class="mp-card-top">
+              <div class="mp-icon" style="background:rgba(16,185,129,.15)">🎯</div>
+              <div>
+                <div class="mp-card-title">Lead Qualifier AI</div>
+                <div class="mp-card-cat">Sales Automation</div>
+              </div>
+            </div>
+            <p class="mp-desc">Scores incoming leads in real-time using BANT + AI, enriches with LinkedIn data, routes hot leads to sales reps instantly via Slack or WhatsApp.</p>
+            <div class="mp-tags">
+              <span class="mp-tag">Lead Scoring</span>
+              <span class="mp-tag">BANT</span>
+              <span class="mp-tag">Slack</span>
+            </div>
+            <div class="mp-footer">
+              <div class="mp-rating">⭐ 4.6 <span style="color:var(--text-muted);font-weight:400">(478 reviews)</span></div>
+              <div class="mp-installs">2.1K installs</div>
+            </div>
+            <button class="btn btn-primary btn-sm btn-full btn-install">Install Agent</button>
+          </div>
+
+          <!-- HR Agent -->
+          <div class="mp-card" data-category="operations">
+            <div class="mp-card-top">
+              <div class="mp-icon" style="background:rgba(236,72,153,.15)">👔</div>
+              <div>
+                <div class="mp-card-title">HR & Recruitment Agent</div>
+                <div class="mp-card-cat">Human Resources</div>
+              </div>
+            </div>
+            <p class="mp-desc">Screens resumes, schedules interviews, sends offer letters, runs onboarding workflows, and manages leave requests autonomously.</p>
+            <div class="mp-tags">
+              <span class="mp-tag">Hiring</span>
+              <span class="mp-tag">Onboarding</span>
+              <span class="mp-tag">HR Automation</span>
+            </div>
+            <div class="mp-footer">
+              <div class="mp-rating">⭐ 4.5 <span style="color:var(--text-muted);font-weight:400">(312 reviews)</span></div>
+              <div class="mp-installs">1.4K installs</div>
+            </div>
+            <button class="btn btn-primary btn-sm btn-full btn-install">Install Agent</button>
+          </div>
+
+          <!-- E-commerce -->
+          <div class="mp-card" data-category="operations">
+            <div class="mp-card-top">
+              <div class="mp-icon" style="background:rgba(249,115,22,.15)">🛍️</div>
+              <div>
+                <div class="mp-card-title">E-Commerce Manager Agent</div>
+                <div class="mp-card-cat">Retail & E-Commerce</div>
+              </div>
+            </div>
+            <p class="mp-desc">Manages Flipkart/Amazon listings, tracks inventory, handles returns, optimizes pricing with dynamic rules, and processes orders end-to-end.</p>
+            <div class="mp-tags">
+              <span class="mp-tag">Flipkart</span>
+              <span class="mp-tag">Amazon</span>
+              <span class="mp-tag">Inventory</span>
+            </div>
+            <div class="mp-footer">
+              <div class="mp-rating">⭐ 4.7 <span style="color:var(--text-muted);font-weight:400">(561 reviews)</span></div>
+              <div class="mp-installs">1.9K installs</div>
+            </div>
+            <button class="btn btn-primary btn-sm btn-full btn-install">Install Agent</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- INSTALLED PANEL -->
+      <div id="panel-installed" style="display:none">
+        <div class="installed-grid">
+          <div class="inst-card">
+            <div class="inst-header">
+              <div class="inst-icon" style="background:rgba(37,211,102,.15)">💬</div>
+              <div>
+                <div class="inst-name">WhatsApp Sales Agent</div>
+                <div class="inst-version">v2.4.1 · Updated 3d ago</div>
+              </div>
+              <div class="inst-status">
+                <span class="status-dot status-online"></span>
+                <span class="status-text text-sm font-semi text-green">Running</span>
+              </div>
+            </div>
+            <div class="inst-metrics">
+              <div class="inst-metric-card">
+                <div class="inst-metric-val">142</div>
+                <div class="inst-metric-lbl">Msgs/hr</div>
+              </div>
+              <div class="inst-metric-card">
+                <div class="inst-metric-val text-green">+₹42K</div>
+                <div class="inst-metric-lbl">Revenue</div>
+              </div>
+              <div class="inst-metric-card">
+                <div class="inst-metric-val">98.2%</div>
+                <div class="inst-metric-lbl">Uptime</div>
+              </div>
+              <div class="inst-metric-card">
+                <div class="inst-metric-val">1.2M</div>
+                <div class="inst-metric-lbl">Tokens</div>
+              </div>
+            </div>
+            <div class="progress-bar" style="margin:4px 0 8px">
+              <div class="progress-fill" data-width="65%" style="width:0"></div>
+            </div>
+            <div class="inst-actions">
+              <label class="toggle">
+                <input type="checkbox" class="toggle-input agent-toggle" checked>
+                <div class="toggle-track"><div class="toggle-thumb"></div></div>
+                <span class="toggle-label" data-on="Enabled" data-off="Disabled">Enabled</span>
+              </label>
+              <button class="btn btn-xs btn-secondary" style="margin-left:auto">Configure</button>
+              <button class="btn btn-xs btn-ghost">Logs</button>
+            </div>
+          </div>
+
+          <div class="inst-card">
+            <div class="inst-header">
+              <div class="inst-icon" style="background:rgba(99,102,241,.15)">📣</div>
+              <div>
+                <div class="inst-name">Marketing AI Agent</div>
+                <div class="inst-version">v1.8.0 · Updated 1w ago</div>
+              </div>
+              <div class="inst-status">
+                <span class="status-dot status-online"></span>
+                <span class="status-text text-sm font-semi text-green">Running</span>
+              </div>
+            </div>
+            <div class="inst-metrics">
+              <div class="inst-metric-card">
+                <div class="inst-metric-val">3</div>
+                <div class="inst-metric-lbl">Campaigns</div>
+              </div>
+              <div class="inst-metric-card">
+                <div class="inst-metric-val text-green">92.4%</div>
+                <div class="inst-metric-lbl">Open Rate</div>
+              </div>
+              <div class="inst-metric-card">
+                <div class="inst-metric-val">99.1%</div>
+                <div class="inst-metric-lbl">Uptime</div>
+              </div>
+              <div class="inst-metric-card">
+                <div class="inst-metric-val">0.8M</div>
+                <div class="inst-metric-lbl">Tokens</div>
+              </div>
+            </div>
+            <div class="progress-bar" style="margin:4px 0 8px">
+              <div class="progress-fill progress-fill-cyan" data-width="42%" style="width:0"></div>
+            </div>
+            <div class="inst-actions">
+              <label class="toggle">
+                <input type="checkbox" class="toggle-input agent-toggle" checked>
+                <div class="toggle-track"><div class="toggle-thumb"></div></div>
+                <span class="toggle-label" data-on="Enabled" data-off="Disabled">Enabled</span>
+              </label>
+              <button class="btn btn-xs btn-secondary" style="margin-left:auto">Configure</button>
+              <button class="btn btn-xs btn-ghost">Logs</button>
+            </div>
+          </div>
+
+          <div class="inst-card">
+            <div class="inst-header">
+              <div class="inst-icon" style="background:rgba(245,158,11,.15)">🧾</div>
+              <div>
+                <div class="inst-name">Invoice / GST Agent</div>
+                <div class="inst-version">v3.1.2 · Updated 2d ago</div>
+              </div>
+              <div class="inst-status">
+                <span class="status-dot status-online"></span>
+                <span class="status-text text-sm font-semi text-green">Running</span>
+              </div>
+            </div>
+            <div class="inst-metrics">
+              <div class="inst-metric-card">
+                <div class="inst-metric-val">421</div>
+                <div class="inst-metric-lbl">Invoices</div>
+              </div>
+              <div class="inst-metric-card">
+                <div class="inst-metric-val text-green">₹1.2L</div>
+                <div class="inst-metric-lbl">Invoiced</div>
+              </div>
+              <div class="inst-metric-card">
+                <div class="inst-metric-val">100%</div>
+                <div class="inst-metric-lbl">Uptime</div>
+              </div>
+              <div class="inst-metric-card">
+                <div class="inst-metric-val">0.4M</div>
+                <div class="inst-metric-lbl">Tokens</div>
+              </div>
+            </div>
+            <div class="progress-bar" style="margin:4px 0 8px">
+              <div class="progress-fill progress-fill-green" data-width="28%" style="width:0"></div>
+            </div>
+            <div class="inst-actions">
+              <label class="toggle">
+                <input type="checkbox" class="toggle-input agent-toggle" checked>
+                <div class="toggle-track"><div class="toggle-thumb"></div></div>
+                <span class="toggle-label" data-on="Enabled" data-off="Disabled">Enabled</span>
+              </label>
+              <button class="btn btn-xs btn-secondary" style="margin-left:auto">Configure</button>
+              <button class="btn btn-xs btn-ghost">Logs</button>
+            </div>
+          </div>
+
+          <div class="inst-card">
+            <div class="inst-header">
+              <div class="inst-icon" style="background:rgba(239,68,68,.15)">🎬</div>
+              <div>
+                <div class="inst-name">YouTube Automation Agent</div>
+                <div class="inst-version">v1.3.0 · Updated 5d ago</div>
+              </div>
+              <div class="inst-status">
+                <span class="status-dot status-warning"></span>
+                <span class="status-text text-sm font-semi text-yellow">Processing</span>
+              </div>
+            </div>
+            <div class="inst-metrics">
+              <div class="inst-metric-card">
+                <div class="inst-metric-val">12</div>
+                <div class="inst-metric-lbl">Videos/wk</div>
+              </div>
+              <div class="inst-metric-card">
+                <div class="inst-metric-val text-green">47K</div>
+                <div class="inst-metric-lbl">Subscribers</div>
+              </div>
+              <div class="inst-metric-card">
+                <div class="inst-metric-val">97.4%</div>
+                <div class="inst-metric-lbl">Uptime</div>
+              </div>
+              <div class="inst-metric-card">
+                <div class="inst-metric-val">0.3M</div>
+                <div class="inst-metric-lbl">Tokens</div>
+              </div>
+            </div>
+            <div class="progress-bar" style="margin:4px 0 8px">
+              <div class="progress-fill" style="background:var(--grad-fire)" data-width="18%" style="width:0"></div>
+            </div>
+            <div class="inst-actions">
+              <label class="toggle">
+                <input type="checkbox" class="toggle-input agent-toggle" checked>
+                <div class="toggle-track"><div class="toggle-thumb"></div></div>
+                <span class="toggle-label" data-on="Enabled" data-off="Disabled">Enabled</span>
+              </label>
+              <button class="btn btn-xs btn-secondary" style="margin-left:auto">Configure</button>
+              <button class="btn btn-xs btn-ghost">Logs</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+<script>
+  function switchTab(tab) {
+    document.getElementById('panel-marketplace').style.display = tab==='marketplace' ? '' : 'none';
+    document.getElementById('panel-installed').style.display = tab==='installed' ? '' : 'none';
+    document.getElementById('tab-marketplace').style.cssText = tab==='marketplace' ?
+      'padding:10px 20px;border-bottom:2px solid var(--primary);border-radius:0;color:var(--text-primary);background:none;font-family:inherit;cursor:pointer;font-weight:600;font-size:14px' :
+      'padding:10px 20px;border-bottom:2px solid transparent;border-radius:0;color:var(--text-secondary);background:none;font-family:inherit;cursor:pointer;font-size:14px';
+    document.getElementById('tab-installed').style.cssText = tab==='installed' ?
+      'padding:10px 20px;border-bottom:2px solid var(--primary);border-radius:0;color:var(--text-primary);background:none;font-family:inherit;cursor:pointer;font-weight:600;font-size:14px' :
+      'padding:10px 20px;border-bottom:2px solid transparent;border-radius:0;color:var(--text-secondary);background:none;font-family:inherit;cursor:pointer;font-size:14px';
+  }
+
+  // Check for #installed hash
+  if (location.hash === '#installed') switchTab('installed');
+  document.getElementById('installedTab').addEventListener('click', (e) => {
+    e.preventDefault(); switchTab('installed');
+  });
+</script>
+</body>
+</html>

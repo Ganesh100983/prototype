@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgentOS — Analytics</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+<div class="app-shell">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo"><div class="logo-mark">A</div><span class="sidebar-logo-text">AgentOS</span></div>
+      <div class="sidebar-toggle" id="sidebarToggle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <a href="dashboard.html" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="nav-label">Dashboard</span></a>
+      <a href="marketplace.html" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/></svg><span class="nav-label">Marketplace</span></a>
+      <a href="workflows.html" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/></svg><span class="nav-label">Workflows</span></a>
+      <div class="nav-section-label" style="margin-top:8px">Analytics</div>
+      <a href="analytics.html" class="nav-item active"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span class="nav-label">Analytics</span></a>
+      <div class="nav-section-label" style="margin-top:8px">Account</div>
+      <a href="billing.html" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/></svg><span class="nav-label">Billing</span></a>
+      <a href="settings.html" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg><span class="nav-label">Settings</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user"><div class="avatar avatar-sm">R</div><div class="sidebar-user-info"><div class="sidebar-user-name">Rahul Sharma</div><div class="sidebar-user-plan">Growth Plan</div></div></div>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <header class="topbar">
+      <div><div class="topbar-title">Analytics</div><div class="topbar-breadcrumb">AI Performance & Business Insights</div></div>
+      <div style="margin-left:auto;display:flex;gap:8px;align-items:center">
+        <select class="form-select" style="width:auto;padding:8px 32px 8px 12px;font-size:13px">
+          <option>Last 30 days</option>
+          <option>Last 90 days</option>
+          <option>This Year</option>
+          <option>Custom</option>
+        </select>
+        <button class="btn btn-secondary btn-sm">⬇ Export CSV</button>
+        <div style="position:relative"><button class="topbar-icon-btn notif-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg><div class="notif-badge"></div></button></div>
+        <div class="user-menu"><div class="user-menu-trigger"><div class="avatar avatar-sm">R</div><svg class="user-menu-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="dropdown-menu"><div class="dropdown-item danger" onclick="window.location.href='login.html'">Sign Out</div></div></div>
+      </div>
+    </header>
+
+    <div class="page-content">
+      <!-- KPI Row -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-header"><div class="stat-icon" style="background:rgba(99,102,241,.15)">🔄</div><div class="stat-trend up">↑ 34%</div></div>
+          <div class="stat-value" data-count="52847">0</div>
+          <div class="stat-label">Total Workflow Executions</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-header"><div class="stat-icon" style="background:rgba(16,185,129,.15)">₹</div><div class="stat-trend up">↑ 28%</div></div>
+          <div class="stat-value" data-count="412000" data-prefix="₹">0</div>
+          <div class="stat-label">AI-Generated Revenue</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-header"><div class="stat-icon" style="background:rgba(6,182,212,.15)">⚡</div><div class="stat-trend up">↑ 18%</div></div>
+          <div class="stat-value" data-count="9" data-suffix=".2M">0</div>
+          <div class="stat-label">Tokens Consumed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-header"><div class="stat-icon" style="background:rgba(245,158,11,.15)">⭐</div><div class="stat-trend up">↑ 3%</div></div>
+          <div class="stat-value" data-count="98.4" data-suffix="%">0</div>
+          <div class="stat-label">Overall Success Rate</div>
+        </div>
+      </div>
+
+      <!-- Charts Row 1 -->
+      <div class="analytics-grid">
+        <div class="dash-card analytics-full">
+          <div class="dash-card-header">
+            <div><div class="dash-card-title">AI API Usage — 12 Month Trend</div><div class="dash-card-sub">API Calls (K) & Tokens (M) · Jan–Dec 2025</div></div>
+            <div style="display:flex;gap:8px">
+              <button class="btn btn-xs btn-secondary">Monthly</button>
+              <button class="btn btn-xs btn-ghost">Weekly</button>
+            </div>
+          </div>
+          <div class="chart-container chart-lg"><canvas id="usageChart"></canvas></div>
+        </div>
+      </div>
+
+      <!-- Charts Row 2 -->
+      <div class="analytics-grid" style="margin-top:20px">
+        <div class="dash-card">
+          <div class="dash-card-header"><div><div class="dash-card-title">Monthly Revenue</div><div class="dash-card-sub">AI-attributed revenue · ₹</div></div></div>
+          <div class="chart-container"><canvas id="revenueChart"></canvas></div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-header"><div><div class="dash-card-title">Agent Task Share</div><div class="dash-card-sub">By volume</div></div></div>
+          <div class="chart-container">
+            <canvas id="agentDonut" style="display:none"></canvas>
+            <!-- Re-render here -->
+            <canvas id="agentDonut2"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Row 3 -->
+      <div class="analytics-grid" style="margin-top:20px">
+        <div class="dash-card">
+          <div class="dash-card-header"><div><div class="dash-card-title">Workflow Executions</div><div class="dash-card-sub">Daily · Last 30 days</div></div></div>
+          <div class="chart-container"><canvas id="workflowChart"></canvas></div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-header"><div><div class="dash-card-title">Agent Performance Radar</div><div class="dash-card-sub">WhatsApp vs Marketing Agent</div></div></div>
+          <div class="chart-container"><canvas id="radarChart"></canvas></div>
+        </div>
+      </div>
+
+      <!-- Token Usage by Agent -->
+      <div class="dash-card" style="margin-top:20px">
+        <div class="dash-card-header"><div><div class="dash-card-title">Token Consumption by Agent</div><div class="dash-card-sub">Millions of tokens · This month</div></div></div>
+        <div class="chart-container chart-lg"><canvas id="tokenChart"></canvas></div>
+      </div>
+
+      <!-- AI Command Center -->
+      <div id="command" class="dash-card" style="margin-top:20px">
+        <div class="dash-card-header">
+          <div><div class="dash-card-title">⚡ AI Command Center</div><div class="dash-card-sub">Live operations</div></div>
+          <div style="display:flex;gap:12px;align-items:center">
+            <span class="live-badge"><span class="live-dot"></span>Live</span>
+            <div class="audio-bars"><div class="audio-bar"></div><div class="audio-bar"></div><div class="audio-bar"></div><div class="audio-bar"></div><div class="audio-bar"></div><div class="audio-bar"></div></div>
+          </div>
+        </div>
+        <div class="command-center" style="height:420px;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr">
+          <!-- Live Log -->
+          <div class="dash-card" style="display:flex;flex-direction:column;padding:14px">
+            <div style="font-size:12px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;display:flex;justify-content:space-between">
+              <span>Live System Log</span>
+              <span class="live-badge" style="font-size:10px"><span class="live-dot"></span>Streaming</span>
+            </div>
+            <div class="live-log" style="flex:1;max-height:300px"></div>
+          </div>
+          <!-- Reasoning Console -->
+          <div class="dash-card" style="display:flex;flex-direction:column;padding:14px">
+            <div style="font-size:12px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px">
+              🧠 AI Reasoning Console
+            </div>
+            <div class="reasoning-console" style="flex:1;max-height:300px"></div>
+          </div>
+          <!-- Agent Collaboration -->
+          <div class="dash-card" style="grid-column:1/-1;padding:14px">
+            <div style="font-size:12px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px">
+              Agent Collaboration Status
+            </div>
+            <div class="agent-collab">
+              <div class="collab-agent active">
+                <div class="collab-agent-icon">💬</div>
+                <div class="collab-agent-name">WhatsApp Agent</div>
+                <div class="collab-agent-task">Processing message #4821</div>
+                <div class="running-indicator"><div class="running-dot"></div><div class="running-dot"></div><div class="running-dot"></div></div>
+              </div>
+              <div class="collab-agent active">
+                <div class="collab-agent-icon">🤖</div>
+                <div class="collab-agent-name">Sales Agent</div>
+                <div class="collab-agent-task">Qualifying lead #L-2024</div>
+                <div class="running-indicator"><div class="running-dot"></div><div class="running-dot"></div><div class="running-dot"></div></div>
+              </div>
+              <div class="collab-agent">
+                <div class="collab-agent-icon">🧾</div>
+                <div class="collab-agent-name">Invoice Agent</div>
+                <div class="collab-agent-task">Idle · Last run 12m ago</div>
+                <div style="display:flex;gap:4px;justify-content:center;margin-top:8px"><span class="status-dot status-idle"></span><span style="font-size:11px;color:var(--text-muted)">Standby</span></div>
+              </div>
+              <div class="collab-agent active">
+                <div class="collab-agent-icon">📣</div>
+                <div class="collab-agent-name">Marketing Agent</div>
+                <div class="collab-agent-task">Sending email batch #E-91</div>
+                <div class="running-indicator"><div class="running-dot"></div><div class="running-dot"></div><div class="running-dot"></div></div>
+              </div>
+              <div class="collab-agent">
+                <div class="collab-agent-icon">🎬</div>
+                <div class="collab-agent-name">YouTube Agent</div>
+                <div class="collab-agent-task">Rendering video #VID-03</div>
+                <div style="display:flex;gap:4px;justify-content:center;margin-top:8px"><span class="status-dot status-warning"></span><span style="font-size:11px;color:var(--accent-yellow)">Processing</span></div>
+              </div>
+              <div class="collab-agent">
+                <div class="collab-agent-icon">🎯</div>
+                <div class="collab-agent-name">Lead Qualifier</div>
+                <div class="collab-agent-task">Idle · Waiting for input</div>
+                <div style="display:flex;gap:4px;justify-content:center;margin-top:8px"><span class="status-dot status-idle"></span><span style="font-size:11px;color:var(--text-muted)">Standby</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Running Workflows -->
+      <div class="dash-card" style="margin-top:20px">
+        <div class="dash-card-header">
+          <div><div class="dash-card-title">Running Workflows</div><div class="dash-card-sub wf-running-status">Customer Onboarding · Step 3/5</div></div>
+          <span class="live-badge"><span class="live-dot"></span>Live</span>
+        </div>
+        <table class="data-table">
+          <thead><tr><th>Workflow</th><th>Agent</th><th>Step</th><th>Started</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td>Customer Onboarding</td><td>WhatsApp Agent</td><td>3 / 5</td><td class="text-secondary text-sm">2 min ago</td><td><span class="badge badge-cyan">Running</span></td><td><button class="btn btn-xs btn-ghost">View</button></td></tr>
+            <tr><td>Lead Qualification</td><td>Sales Agent</td><td>2 / 4</td><td class="text-secondary text-sm">5 min ago</td><td><span class="badge badge-cyan">Running</span></td><td><button class="btn btn-xs btn-ghost">View</button></td></tr>
+            <tr><td>Email Campaign</td><td>Marketing Agent</td><td>4 / 5</td><td class="text-secondary text-sm">23 min ago</td><td><span class="badge badge-cyan">Running</span></td><td><button class="btn btn-xs btn-ghost">View</button></td></tr>
+            <tr><td>YouTube Upload</td><td>YouTube Agent</td><td>1 / 3</td><td class="text-secondary text-sm">31 min ago</td><td><span class="badge badge-yellow">Processing</span></td><td><button class="btn btn-xs btn-ghost">View</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/charts.js"></script>
+<script>
+  // Re-render agentDonut on analytics page
+  document.addEventListener('DOMContentLoaded', () => {
+    const ctx2 = document.getElementById('agentDonut2');
+    if (ctx2) {
+      const COLORS = { primary:'#6366f1', cyan:'#06b6d4', green:'#10b981', yellow:'#f59e0b', pink:'#ec4899' };
+      new Chart(ctx2.getContext('2d'), {
+        type:'doughnut',
+        data:{ labels:['WhatsApp','Marketing','Invoice','YouTube','Data'],
+          datasets:[{ data:[35,22,18,15,10], backgroundColor:[COLORS.primary,COLORS.cyan,COLORS.green,COLORS.yellow,COLORS.pink], borderColor:'transparent', borderWidth:3, hoverOffset:8 }] },
+        options:{ responsive:true, maintainAspectRatio:false, cutout:'72%',
+          plugins:{ legend:{ display:true, position:'right', labels:{ color:'#94a3b8', boxWidth:10, usePointStyle:true, padding:14 }},
+            tooltip:{ backgroundColor:'#1c2030', borderColor:'rgba(255,255,255,.08)', borderWidth:1, padding:12, cornerRadius:10, titleColor:'#f1f5f9', bodyColor:'#94a3b8' }} },
+      });
+    }
+  });
+</script>
+</body>
+</html>
